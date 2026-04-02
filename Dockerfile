@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1.7
 
-FROM golang:1.26 AS build
+FROM golang:1.26-alpine AS build
+RUN apk add --no-cache gcc musl-dev
 WORKDIR /src
-ENV CGO_ENABLED=0 \
+ENV CGO_ENABLED=1 \
     GO111MODULE=on
 
 COPY go.mod ./

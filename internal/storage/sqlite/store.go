@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	_ "modernc.org/sqlite"
+	_ "github.com/mattn/go-sqlite3"
 
 	"github.com/bowmanmike/playlistgen/internal/app"
 	"github.com/bowmanmike/playlistgen/internal/db"
@@ -33,7 +33,7 @@ func New(cfg Config) (*Store, error) {
 		return nil, errors.New("database path is required")
 	}
 
-	db, err := sql.Open("sqlite", cfg.Path)
+	db, err := sql.Open("sqlite3", cfg.Path)
 	if err != nil {
 		return nil, fmt.Errorf("open sqlite DB: %w", err)
 	}

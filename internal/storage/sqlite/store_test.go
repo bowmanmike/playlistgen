@@ -113,7 +113,7 @@ func TestSaveTracks(t *testing.T) {
 		t.Fatalf("save tracks third: %v", err)
 	}
 
-	db, err := sql.Open("sqlite", dbPath)
+	db, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -314,7 +314,7 @@ func TestAudioJobLifecycle(t *testing.T) {
 		t.Fatalf("complete job: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -368,7 +368,7 @@ func TestSaveTracksDoesNotCreateDuplicatePendingJobs(t *testing.T) {
 		t.Fatalf("save tracks second: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -424,7 +424,7 @@ func TestClaimPendingAudioJobsReclaimsStaleProcessingJobs(t *testing.T) {
 		t.Fatalf("save tracks: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -492,7 +492,7 @@ func TestStoreClaimPendingAudioJobsSetsClaimFields(t *testing.T) {
 		t.Fatalf("expected 1 claimed job, got %d", len(jobs))
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -528,7 +528,7 @@ func TestCompleteAudioJobClearsClaimFields(t *testing.T) {
 		t.Fatalf("complete job: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -565,7 +565,7 @@ func TestFailAudioJobRetainsAttemptsAndClearsOwnership(t *testing.T) {
 		t.Fatalf("fail job: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -717,7 +717,7 @@ func TestUpsertTrackAudioFeaturesPersistsMeasuredAndReplayGainValues(t *testing.
 		t.Fatalf("save track: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
@@ -788,7 +788,7 @@ func TestAudioProcessingRunLifecycle(t *testing.T) {
 		t.Fatalf("complete run: %v", err)
 	}
 
-	raw, err := sql.Open("sqlite", dbPath)
+	raw, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		t.Fatalf("open raw db: %v", err)
 	}
